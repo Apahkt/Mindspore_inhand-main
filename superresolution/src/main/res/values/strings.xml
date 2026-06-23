@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title_super_resolution">背景虚化</string>
+    <string name="hint_select_image">选择包含人物的照片</string>
+    <string name="toast_select_image_first">请先选择一张图片</string>
+    <string name="toast_model_run">正在处理中，请稍候…</string>
+    <string name="toast_execute_fail">背景虚化失败</string>
+    <string name="toast_save_success">已保存到相册</string>
+    <string name="label_before">原始图片</string>
+    <string name="label_after">背景虚化效果</string>
+    <string name="explain_title">帮助</string>
+    <string name="explain_super_resolution">选择一张包含人物的照片，系统将自动识别人物并虚化背景。适用于人像、半身照、全身照等场景。处理全程在手机本地完成，无需联网。</string>
+    <string name="help">帮助</string>
+    <string name="more">更多</string>
+</resources>

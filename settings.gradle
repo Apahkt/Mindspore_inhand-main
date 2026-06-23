@@ -1,0 +1,13 @@
+include ':dance'
+include ':hms'
+include ':common'
+include ':customView'
+include ':mindsporelibrary'
+include ':imageObject'
+include ':styletransfer'
+include ':custommodel'
+include ':superresolution'
+include ':derain'
+include ':sentiment'
+include ':app'
+rootProject.name = "MindSpore"

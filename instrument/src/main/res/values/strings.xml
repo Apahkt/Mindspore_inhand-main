@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title_instrument">乐器识别</string>
+    <string name="help">帮助</string>
+    <string name="more">更多</string>
+</resources>

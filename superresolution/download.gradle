@@ -1,0 +1,36 @@
+def targetModelFile = "src/main/assets/super_resolution.ms"
+def modelDownloadUrl = "https://download.mindspore.cn/model_zoo/official/lite/srcnn_lite/srcnn.ms"
+
+task downloadSuperResolutionModelFile(type: DownloadUrlTask) {
+    doFirst {
+        println "Downloading ${modelDownloadUrl}"
+    }
+    sourceUrl = "${modelDownloadUrl}"
+    target = file("${targetModelFile}")
+}
+
+// The MindSpore model zoo may not have this model yet.
+// Download is skipped by default. Place your .ms model file in
+// superresolution/src/main/assets/super_resolution.ms manually,
+// or use the "Load Custom Model" button in the app to load one.
+downloadSuperResolutionModelFile.enabled = false
+
+if (file("src/main/assets/super_resolution.ms").exists()) {
+    downloadSuperResolutionModelFile.enabled = false
+}
+
+// Do not fail the build if the model cannot be downloaded
+// preBuild.dependsOn downloadSuperResolutionModelFile
+
+class DownloadUrlTask extends DefaultTask {
+    @Input
+    String sourceUrl
+
+    @OutputFile
+    File target
+
+    @TaskAction
+    void download() {
+        ant.get(src: sourceUrl, dest: target)
+    }
+}
